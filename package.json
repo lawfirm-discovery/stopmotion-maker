@@ -1,0 +1,19 @@
+{
+  "name": "stopmotion-maker",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm -w @sm/web run dev",
+    "dev:mobile": "npm -w @sm/mobile run start",
+    "dev": "npm run dev:web",
+    "lint": "npm -w @sm/web run lint"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}

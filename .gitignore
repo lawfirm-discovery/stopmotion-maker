@@ -1,0 +1,14 @@
+node_modules
+.next
+.expo
+dist
+build
+.turbo
+.DS_Store
+.env
+.env.*
+!.env.example
+apps/web/data/app.db
+apps/web/data/app.db-*
+
+
