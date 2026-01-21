@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    container_name: stopmotion-maker
+    restart: unless-stopped
+    ports:
+      - "3002:3000"
+    environment:
+      - NODE_ENV=production
+      - NODE_TLS_REJECT_UNAUTHORIZED=0
+      # Local GPU Server
+      - LOCAL_GPU_SERVER_URL=https://40.40.40.10:8000
+      # NextAuth (set these in .env file)
+      - AUTH_SECRET=${AUTH_SECRET:-your-secret-key-change-in-production}
+      - NEXTAUTH_URL=${NEXTAUTH_URL:-http://localhost:3002}
+      # Optional: OpenAI
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      # Optional: Google OAuth
+      - AUTH_GOOGLE_ID=${AUTH_GOOGLE_ID:-}
+      - AUTH_GOOGLE_SECRET=${AUTH_GOOGLE_SECRET:-}
+    volumes:
+      # Persist SQLite database
+      - ./data:/app/data
+    networks:
+      - stopmotion-network
+
+networks:
+  stopmotion-network:
+    driver: bridge
